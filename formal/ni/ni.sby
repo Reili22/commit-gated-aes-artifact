@@ -1,0 +1,85 @@
+[tasks]
+bmc_var
+prove_var
+bmc_dlywc
+prove_dlywc
+bmc_cap
+prove_cap
+bmc_hold
+prove_hold
+bmc_dlyhd
+prove_dlyhd
+cover_hold
+cover_dlyhd
+prove_dlywc_serial
+prove_hold_serial
+
+[options]
+bmc_var: mode bmc
+bmc_var: depth 100
+prove_var: mode prove
+bmc_dlywc: mode bmc
+bmc_dlywc: depth 100
+prove_dlywc: mode prove
+bmc_cap: mode bmc
+bmc_cap: depth 100
+prove_cap: mode prove
+bmc_hold: mode bmc
+bmc_hold: depth 100
+prove_hold: mode prove
+bmc_dlyhd: mode bmc
+bmc_dlyhd: depth 100
+prove_dlyhd: mode prove
+cover_hold: mode cover
+cover_hold: depth 90
+cover_dlyhd: mode cover
+cover_dlyhd: depth 90
+prove_dlywc_serial: mode prove
+prove_hold_serial: mode prove
+
+[engines]
+bmc_var: smtbmc yices
+prove_var: abc pdr
+bmc_dlywc: smtbmc yices
+prove_dlywc: abc pdr
+bmc_cap: smtbmc yices
+prove_cap: abc pdr
+bmc_hold: smtbmc yices
+prove_hold: abc pdr
+bmc_dlyhd: smtbmc yices
+prove_dlyhd: abc pdr
+cover_hold: smtbmc yices
+cover_dlyhd: smtbmc yices
+prove_dlywc_serial: abc pdr
+prove_hold_serial: abc pdr
+
+[script]
+cover_hold: verilog_defines -DCOVER_LONG
+cover_dlyhd: verilog_defines -DCOVER_LONG
+prove_dlywc_serial: verilog_defines -DSERIAL_KEYS
+prove_hold_serial: verilog_defines -DSERIAL_KEYS
+read -formal aes_sbox.v aes_round.v aes_mt_engine.v ni_miter.sv
+bmc_var: chparam -set ARCH 0 ni_miter
+prove_var: chparam -set ARCH 0 ni_miter
+bmc_dlywc: chparam -set ARCH 1 ni_miter
+prove_dlywc: chparam -set ARCH 1 ni_miter
+bmc_cap: chparam -set ARCH 2 ni_miter
+prove_cap: chparam -set ARCH 2 ni_miter
+bmc_hold: chparam -set ARCH 3 ni_miter
+prove_hold: chparam -set ARCH 3 ni_miter
+bmc_dlyhd: chparam -set ARCH 4 ni_miter
+prove_dlyhd: chparam -set ARCH 4 ni_miter
+cover_hold: chparam -set ARCH 3 ni_miter
+cover_dlyhd: chparam -set ARCH 4 ni_miter
+prove_dlywc_serial: chparam -set ARCH 1 ni_miter
+prove_hold_serial: chparam -set ARCH 3 ni_miter
+prep -top ni_miter
+memory_map
+flatten
+opt_clean
+
+[files]
+../../rtl/aes_sbox.v
+../../rtl/aes_round.v
+../../rtl/aes_mt_engine.v
+ni_miter.sv

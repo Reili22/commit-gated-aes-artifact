@@ -1,0 +1,27 @@
+SBY  0:48:34 [ni_bmc_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_63_29 at ni_miter.sv:63.5-63.28 step 46
+SBY  0:48:34 [ni_bmc_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_64_31 at ni_miter.sv:64.5-64.27 step 46
+SBY  0:48:34 [ni_bmc_var] DONE (FAIL, rc=2)
+SBY  0:48:42 [ni_prove_cap] DONE (PASS, rc=0)
+SBY  0:48:43 [ni_cover_hold] summary:   reached cover statement ni_miter._witness_.check_cover_ni_miter_sv_57_44 at ni_miter.sv:57.26-57.47 step 78
+SBY  0:48:43 [ni_cover_hold] summary:   reached cover statement ni_miter._witness_.check_cover_ni_miter_sv_56_41 at ni_miter.sv:56.26-56.44 step 78
+SBY  0:48:43 [ni_cover_hold] summary:   reached cover statement ni_miter._witness_.check_cover_ni_miter_sv_58_47 at ni_miter.sv:58.26-58.90 step 78
+SBY  0:48:43 [ni_cover_hold] DONE (PASS, rc=0)
+SBY  0:49:30 [ni_bmc_dlywc] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_63_29 at ni_miter.sv:63.5-63.28 step 46
+SBY  0:49:30 [ni_bmc_dlywc] DONE (FAIL, rc=2)
+SBY  0:49:37 [ni_prove_hold] DONE (PASS, rc=0)
+SBY  0:49:50 [ni_prove_hold_serial] DONE (PASS, rc=0)
+SBY  0:50:26 [ni_prove_dlyhd] DONE (PASS, rc=0)
+SBY  0:50:27 [ni_prove_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_63_29 at ni_miter.sv:63.5-63.28 step 46
+SBY  0:50:27 [ni_prove_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_64_31 at ni_miter.sv:64.5-64.27 step 46
+SBY  0:50:27 [ni_prove_var] DONE (FAIL, rc=2)
+SBY  0:50:28 [ni_prove_dlywc] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_63_29 at ni_miter.sv:63.5-63.28 step 46
+SBY  0:50:28 [ni_prove_dlywc] DONE (FAIL, rc=2)
+SBY  0:51:21 [ni_cover_dlyhd] summary:   reached cover statement ni_miter._witness_.check_cover_ni_miter_sv_57_44 at ni_miter.sv:57.26-57.47 step 78
+SBY  0:51:21 [ni_cover_dlyhd] summary:   reached cover statement ni_miter._witness_.check_cover_ni_miter_sv_56_41 at ni_miter.sv:56.26-56.44 step 78
+SBY  0:51:21 [ni_cover_dlyhd] summary:   reached cover statement ni_miter._witness_.check_cover_ni_miter_sv_58_47 at ni_miter.sv:58.26-58.90 step 78
+SBY  0:51:21 [ni_cover_dlyhd] DONE (PASS, rc=0)
+SBY  0:51:24 [ni_prove_dlywc_serial] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_64_41 at ni_miter.sv:64.5-64.27 step 125
+SBY  0:51:24 [ni_prove_dlywc_serial] DONE (FAIL, rc=2)
+SBY  0:52:29 [ni_bmc_hold] DONE (PASS, rc=0)
+SBY  0:52:31 [ni_bmc_cap] DONE (PASS, rc=0)
+SBY  1:08:05 [ni_bmc_dlyhd] DONE (PASS, rc=0)

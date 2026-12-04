@@ -1,0 +1,8 @@
+SBY 21:02:58 [ni_prove_hold] DONE (PASS, rc=0)
+SBY 21:02:58 [ni_prove_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 46
+SBY 21:02:58 [ni_prove_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY 21:02:58 [ni_prove_var] DONE (FAIL, rc=2)
+SBY 21:02:58 [ni_prove_cap] DONE (PASS, rc=0)
+SBY 21:03:00 [ni_prove_dlywc] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 46
+SBY 21:03:00 [ni_prove_dlywc] DONE (FAIL, rc=2)
+SBY 21:03:16 [ni_prove_dlyhd] DONE (PASS, rc=0)

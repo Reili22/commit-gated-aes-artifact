@@ -1,0 +1,6 @@
+SBY 17:14:01 [rev3_p_var_nt3_arb0] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY 17:14:01 [rev3_p_var_nt3_arb0] DONE (FAIL, rc=2)
+SBY 17:14:16 [rev3_p_hold_nt3_arb0] DONE (PASS, rc=0)
+SBY 17:19:23 [rev3_p_hold_nt3_arb2] DONE (PASS, rc=0)
+SBY 17:27:18 [rev3_p_hold_nt4_arb3] DONE (PASS, rc=0)
+SBY 17:39:37 [rev3_p_dlywc_nt4_arb3] DONE (PASS, rc=0)

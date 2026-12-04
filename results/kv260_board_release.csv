@@ -1,0 +1,5 @@
+architecture,resource,aes128_cycles,aes192_cycles,aes256_cycles
+VAR,key_expander,45,53,61
+VAR,round_core,10,12,14
+HOLD,key_expander,61,61,61
+HOLD,round_core,14,14,14

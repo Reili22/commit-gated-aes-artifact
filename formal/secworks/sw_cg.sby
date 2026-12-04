@@ -1,0 +1,34 @@
+[tasks]
+prove
+cover
+bmc
+
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 100
+bmc: mode bmc
+bmc: depth 100
+
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+bmc: smtbmc yices
+
+[script]
+cover: verilog_defines -DCOVER
+read -formal aes_sbox.v aes_inv_sbox.v aes_key_mem.v aes_encipher_block.v aes_decipher_block.v aes_core.v
+read -formal sw_miter.v
+prep -top sw_miter
+memory_map
+flatten
+opt_clean
+
+[files]
+../../third_party/secworks_aes_cg/aes_sbox.v
+../../third_party/secworks_aes_cg/aes_inv_sbox.v
+../../third_party/secworks_aes_cg/aes_key_mem.v
+../../third_party/secworks_aes_cg/aes_encipher_block.v
+../../third_party/secworks_aes_cg/aes_decipher_block.v
+../../third_party/secworks_aes_cg/aes_core.v
+sw_miter.v

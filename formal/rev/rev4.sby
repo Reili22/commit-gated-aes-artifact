@@ -1,0 +1,26 @@
+# Data isolation with configuration-time zero initialization (FPGA).
+[tasks]
+p_hold_nt2_isoz
+p_cap_nt2_isoz
+
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+verilog_defines -DDATA_ISO -DFORMAL_ZINIT
+read -formal aes_sbox.v aes_round.v aes_mt_engine.v ni_miter.sv
+p_hold_nt2_isoz: chparam -set ARCH 3 ni_miter
+p_cap_nt2_isoz: chparam -set ARCH 2 ni_miter
+prep -top ni_miter
+memory_map
+flatten
+opt_clean
+
+[files]
+../../rtl/aes_sbox.v
+../../rtl/aes_round.v
+../../rtl/aes_mt_engine.v
+../ni/ni_miter.sv

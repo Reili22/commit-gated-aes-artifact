@@ -1,0 +1,138 @@
+Only in secworks_aes: UPSTREAM_COMMIT
+diff -u --strip-trailing-cr secworks_aes/aes_decipher_block.v secworks_aes_cg/aes_decipher_block.v
+--- secworks_aes/aes_decipher_block.v	2026-09-26 09:40:25.100868400 +0800
++++ secworks_aes_cg/aes_decipher_block.v	2026-09-26 09:42:15.857415700 +0800
+@@ -65,6 +65,8 @@
+   localparam AES128_ROUNDS = 4'ha;
+   localparam AES256_ROUNDS = 4'he;
+ 
++  wire [3 : 0] cg_num_rounds;
++
+   localparam NO_UPDATE    = 3'h0;
+   localparam INIT_UPDATE  = 3'h1;
+   localparam SBOX_UPDATE  = 3'h2;
+@@ -240,6 +242,7 @@
+   //----------------------------------------------------------------
+   // Concurrent connectivity for ports etc.
+   //----------------------------------------------------------------
++  assign cg_num_rounds = (keylen == AES_256_BIT_KEY) ? AES256_ROUNDS : AES128_ROUNDS;
+   assign round     = round_ctr_reg;
+   assign new_block = {block_w0_reg, block_w1_reg, block_w2_reg, block_w3_reg};
+   assign ready     = ready_reg;
+@@ -425,14 +428,8 @@
+ 
+       if (round_ctr_set)
+         begin
+-          if (keylen == AES_256_BIT_KEY)
+-            begin
+-              round_ctr_new = AES256_ROUNDS;
+-            end
+-          else
+-            begin
+-              round_ctr_new = AES128_ROUNDS;
+-            end
++          // Fixed work: always count down from the public horizon.
++          round_ctr_new = AES256_ROUNDS;
+           round_ctr_we  = 1'b1;
+         end
+       else if (round_ctr_dec)
+@@ -476,7 +473,8 @@
+         CTRL_INIT:
+           begin
+             sword_ctr_rst = 1'b1;
+-            update_type   = INIT_UPDATE;
++            // Commit gate: the state is loaded when the counter reaches Nr.
++            update_type   = (round_ctr_reg == cg_num_rounds) ? INIT_UPDATE : NO_UPDATE;
+             dec_ctrl_new  = CTRL_SBOX;
+             dec_ctrl_we   = 1'b1;
+           end
+@@ -484,7 +482,7 @@
+         CTRL_SBOX:
+           begin
+             sword_ctr_inc = 1'b1;
+-            update_type   = SBOX_UPDATE;
++            update_type   = (round_ctr_reg <= cg_num_rounds) ? SBOX_UPDATE : NO_UPDATE;
+             if (sword_ctr_reg == 2'h3)
+               begin
+                 round_ctr_dec = 1'b1;
+@@ -498,7 +496,12 @@
+             sword_ctr_rst = 1'b1;
+             if (round_ctr_reg > 0)
+               begin
+-                update_type   = MAIN_UPDATE;
++                if (round_ctr_reg < cg_num_rounds)
++                  update_type = MAIN_UPDATE;
++                else if (round_ctr_reg == cg_num_rounds)
++                  update_type = INIT_UPDATE;
++                else
++                  update_type = NO_UPDATE;
+                 dec_ctrl_new  = CTRL_SBOX;
+                 dec_ctrl_we   = 1'b1;
+               end
+diff -u --strip-trailing-cr secworks_aes/aes_encipher_block.v secworks_aes_cg/aes_encipher_block.v
+--- secworks_aes/aes_encipher_block.v	2026-09-26 09:40:25.113638400 +0800
++++ secworks_aes_cg/aes_encipher_block.v	2026-09-26 09:41:54.250157100 +0800
+@@ -445,7 +445,8 @@
+         CTRL_SBOX:
+           begin
+             sword_ctr_inc = 1'b1;
+-            update_type   = SBOX_UPDATE;
++            // Commit gate: no SubBytes write beyond the selected horizon.
++            update_type   = (round_ctr_reg <= num_rounds) ? SBOX_UPDATE : NO_UPDATE;
+             if (sword_ctr_reg == 2'h3)
+               begin
+                 enc_ctrl_new  = CTRL_MAIN;
+@@ -457,15 +458,20 @@
+           begin
+             sword_ctr_rst = 1'b1;
+             round_ctr_inc = 1'b1;
++            // Fixed work: always 14 iterations; commit only up to num_rounds.
+             if (round_ctr_reg < num_rounds)
++              update_type = MAIN_UPDATE;
++            else if (round_ctr_reg == num_rounds)
++              update_type = FINAL_UPDATE;
++            else
++              update_type = NO_UPDATE;
++            if (round_ctr_reg < AES256_ROUNDS)
+               begin
+-                update_type   = MAIN_UPDATE;
+                 enc_ctrl_new  = CTRL_SBOX;
+                 enc_ctrl_we   = 1'b1;
+               end
+             else
+               begin
+-                update_type  = FINAL_UPDATE;
+                 ready_new    = 1'b1;
+                 ready_we     = 1'b1;
+                 enc_ctrl_new = CTRL_IDLE;
+diff -u --strip-trailing-cr secworks_aes/aes_key_mem.v secworks_aes_cg/aes_key_mem.v
+--- secworks_aes/aes_key_mem.v	2026-09-26 09:40:25.132814000 +0800
++++ secworks_aes_cg/aes_key_mem.v	2026-09-26 09:41:54.250157100 +0800
+@@ -87,6 +87,8 @@
+   reg           prev_key1_we;
+ 
+   reg [3 : 0] round_ctr_reg;
++  wire [3 : 0] cg_num_rounds = (keylen == AES_128_BIT_KEY) ?
++                               AES_128_NUM_ROUNDS : AES_256_NUM_ROUNDS;
+   reg [3 : 0] round_ctr_new;
+   reg         round_ctr_rst;
+   reg         round_ctr_inc;
+@@ -157,7 +159,8 @@
+           if (round_ctr_we)
+             round_ctr_reg <= round_ctr_new;
+ 
+-          if (key_mem_we)
++          // Commit gate: round keys beyond the selected horizon are not written.
++          if (key_mem_we && (round_ctr_reg <= cg_num_rounds))
+             key_mem[round_ctr_reg] <= key_mem_new;
+ 
+           if (prev_key0_we)
+@@ -406,7 +409,7 @@
+           begin
+             round_ctr_inc    = 1'b1;
+             round_key_update = 1'b1;
+-            if (round_ctr_reg == num_rounds)
++            if (round_ctr_reg == AES_256_NUM_ROUNDS)   // fixed work
+               begin
+                 key_mem_ctrl_new = CTRL_DONE;
+                 key_mem_ctrl_we  = 1'b1;

@@ -1,0 +1,11 @@
+samples=2400
+VAR AES-128-vs-256: train=400 test=400 centroids={0: 218.0, 2: 238.0} accuracy=0.982500 wilson95=[0.964322,0.991498] confusion=[[193, 7], [0, 200]]
+VAR three-class: train=600 test=600 centroids={0: 218.0, 1: 238, 2: 238} accuracy=0.643333 wilson95=[0.604203,0.680639] confusion=[[201, 7, 0], [0, 185, 0], [0, 207, 0]]
+VAR mode=0: n=400 min=214 median=218.0 max=262
+VAR mode=1: n=400 min=234 median=238.0 max=282
+VAR mode=2: n=400 min=234 median=238.0 max=282
+HOLD AES-128-vs-256: train=400 test=400 centroids={0: 238, 2: 239} accuracy=0.507500 wilson95=[0.458668,0.556190] confusion=[[102, 91], [106, 101]]
+HOLD three-class: train=600 test=600 centroids={0: 238, 1: 238, 2: 239.0} accuracy=0.353333 wilson95=[0.316128,0.392404] confusion=[[109, 0, 82], [107, 0, 92], [107, 0, 103]]
+HOLD mode=0: n=400 min=234 median=238.0 max=279
+HOLD mode=1: n=400 min=234 median=238.0 max=281
+HOLD mode=2: n=400 min=233 median=238.0 max=281
