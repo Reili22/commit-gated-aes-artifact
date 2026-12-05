@@ -1,7 +1,24 @@
 {
   "title": "Resource-Release Timing Isolation for Shared AES Engines Using Commit-Gated Fixed Work: Source Code and Data",
   "upload_type": "software",
+  "creators": [
+    {
+      "name": "Li, Rei",
+      "affiliation": "New York University"
+    },
+    {
+      "name": "Li, Ivy",
+      "affiliation": "University of Rochester"
+    }
+  ],
   "description": "Source code, formal proofs, scripts, and selected raw results for the paper <i>Resource-Release Timing Isolation for Shared AES Engines Using Commit-Gated Fixed Work</i>. Includes the AES engine RTL, KV260 designs, testbenches, noninterference SymbiYosys tasks, analysis scripts, and board measurements. See README.md for reproduction steps.",
   "license": "MIT",
-  "keywords": ["AES", "timing side channel", "FPGA", "formal verification", "noninterference", "KV260"]
+  "keywords": [
+    "AES",
+    "timing side channel",
+    "FPGA",
+    "formal verification",
+    "noninterference",
+    "KV260"
+  ]
 }
