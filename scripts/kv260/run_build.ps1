@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$stage = 'C:\vivwork\kv260_release_probe_src'
+if (-not $env:VIVADO_DIR) { throw 'Set VIVADO_DIR to the Vivado 2022.2 install directory' }
+$stageRoot = if ($env:VIVADO_WORK) { $env:VIVADO_WORK } else { Join-Path $env:TEMP 'vivwork' }
+$stage = Join-Path $stageRoot 'kv260_release_probe_src'
 $stageBuild = Join-Path $stage 'build\kv260_release_probe'
 $repoBuild = Join-Path $repo 'build\kv260_release_probe'
 
@@ -10,7 +12,7 @@ Copy-Item -Force (Join-Path $repo 'scripts\kv260\build_release_probe.tcl') (Join
 
 Push-Location $stage
 try {
-  & 'D:\Xilinx\Vivado\2022.2\bin\vivado.bat' -mode batch -source scripts/kv260/build_release_probe.tcl
+  & (Join-Path $env:VIVADO_DIR 'bin\vivado.bat') -mode batch -source scripts/kv260/build_release_probe.tcl
   if ($LASTEXITCODE -ne 0) { throw "Vivado failed with exit code $LASTEXITCODE" }
 } finally {
   Pop-Location

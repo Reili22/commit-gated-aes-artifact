@@ -1,5 +1,5 @@
-# Run after programming build/kv260_release_probe/kv260_release_probe.xsa/bit.
-# It reads the autonomous experiment from VIO and writes a machine-readable CSV.
+# Read the release-probe results from VIO and write
+# results/kv260_board_release.csv. Run after programming the bitstream.
 if {[info exists ::env(PROJECT_ROOT)]} {
   set root [file normalize $::env(PROJECT_ROOT)]
 } else {

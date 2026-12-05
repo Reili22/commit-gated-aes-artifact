@@ -1,4 +1,4 @@
-# Build a KV260 bitstream containing autonomous VAR/HOLD release experiments.
+# Build the KV260 release-probe bitstream (VAR and HOLD).
 # Vivado 2022.2: vivado -mode batch -source scripts/kv260/build_release_probe.tcl
 if {[info exists ::env(PROJECT_ROOT)]} {
   set root [file normalize $::env(PROJECT_ROOT)]

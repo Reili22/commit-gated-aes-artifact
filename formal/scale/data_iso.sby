@@ -1,4 +1,6 @@
-# Data isolation with configuration-time zero initialization (FPGA).
+# Data isolation (observer result values) with configuration-time zero
+# initialization. These unbounded proofs did not converge within our time
+# budget and are provided for completeness.
 [tasks]
 p_hold_nt2_isoz
 p_cap_nt2_isoz

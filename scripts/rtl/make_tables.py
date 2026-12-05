@@ -1,10 +1,8 @@
-"""Aggregate Vivado sweep results into the implementation table.
+"""Aggregate a Vivado sweep into results/rtl/impl_<prefix>.csv.
 
-Reads results/rtl/<sweep>/summary.csv for every sweep directory whose name
-starts with the given prefix (default z7f_p), and reports per (NT, ARCH):
-median LUT/FF/slice over the clock targets, and Fmax = max over targets of
-1000/(T - WNS). Throughput is 128*Fmax/gap (single-tenant gap).
-Writes results/rtl/impl_<prefix>.csv and prints LaTeX table rows.
+For every results/rtl/<prefix>*/summary.csv, reports per (NT, ARCH) the median
+LUT/FF/slice over the clock targets and Fmax = max over targets of
+1000/(T - WNS). Throughput is 128*Fmax/gap. Default prefix: z7f_p.
 """
 import csv
 import glob
@@ -43,9 +41,7 @@ def main(prefix='z7f_p'):
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)
-    for o in out:
-        print(f"{o['nt']} & {o['arch']} & {o['lut']:,} & {o['ff']:,} & {o['slice']:,} & "
-              f"{o['fmax']} & {o['gap']} & {o['gbps']} \\\\   % runs={o['runs']}")
+    print(os.path.normpath(os.path.join(root, f'impl_{prefix}.csv')))
 
 
 if __name__ == '__main__':

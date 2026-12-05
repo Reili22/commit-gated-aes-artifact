@@ -1,0 +1,9 @@
+# SymbiYosys prove tasks of formal/ni/ni.sby, rerun with the shipped ni_miter.sv
+SBY [ni_prove_hold] DONE (PASS, rc=0)
+SBY [ni_prove_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 46
+SBY [ni_prove_var] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY [ni_prove_var] DONE (FAIL, rc=2)
+SBY [ni_prove_cap] DONE (PASS, rc=0)
+SBY [ni_prove_dlywc] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 46
+SBY [ni_prove_dlywc] DONE (FAIL, rc=2)
+SBY [ni_prove_dlyhd] DONE (PASS, rc=0)

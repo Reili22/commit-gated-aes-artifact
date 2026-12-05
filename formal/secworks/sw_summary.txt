@@ -1,8 +1,0 @@
-SBY  1:43:26 [sw_orig_cover] summary:   reached cover statement sw_miter._witness_.check_cover_sw_miter_v_35_12 at sw_miter.v:35.30-35.51 step 4
-SBY  1:43:26 [sw_orig_cover] DONE (PASS, rc=0)
-SBY  1:43:27 [sw_orig_prove] summary:   failed assertion sw_miter._witness_.check_assert_sw_miter_v_38_8 at sw_miter.v:38.5-38.28 step 19
-SBY  1:43:27 [sw_orig_prove] summary:   failed assertion sw_miter._witness_.check_assert_sw_miter_v_39_10 at sw_miter.v:39.5-39.27 step 19
-SBY  1:43:27 [sw_orig_prove] DONE (FAIL, rc=2)
-SBY  1:43:32 [sw_cg_cover] summary:   reached cover statement sw_miter._witness_.check_cover_sw_miter_v_35_12 at sw_miter.v:35.30-35.51 step 4
-SBY  1:43:32 [sw_cg_cover] DONE (PASS, rc=0)
-SBY  1:44:02 [sw_cg_prove] DONE (PASS, rc=0)

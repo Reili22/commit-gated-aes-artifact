@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# One-command reproduction of the RTL, attack, formal, and implementation
-# results. Requirements: Python 3 with `cryptography`; Vivado 2022.2 at
-# D:/Xilinx/Vivado/2022.2 (for xsim and implementation); Docker with the
-# hdlc/formal:all image (for SymbiYosys).
+# Two-tenant RTL, attack, formal, and implementation results.
+# Requires Python 3 with `cryptography`, Vivado 2022.2 (VIVADO_DIR), and
+# Docker with the hdlc/formal:all image.
 #
 #   bash scripts/rtl/reproduce_all.sh [--skip-impl] [--skip-formal]
 set -euo pipefail

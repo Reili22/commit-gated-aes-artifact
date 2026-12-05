@@ -1,8 +1,7 @@
-// Autonomous on-board experiment for observing shared-resource release times.
-// Two copies (VAR and HOLD) are intended to run side-by-side.  For each AES
-// key length, tenant 1 queues behind tenant 0 first at the key expander and
-// then at the round core.  The measured grant-to-grant intervals are retained
-// for readout through a VIO core.
+// On-board measurement of shared-resource release times. One instance runs
+// per controller (VAR, HOLD). For each key length, tenant 1 queues behind
+// tenant 0 at the key expander and then at the round core. The grant-to-grant
+// intervals are read out through a VIO core.
 module kv260_release_experiment #(
   parameter ARCH = 0
 ) (
@@ -87,9 +86,8 @@ module kv260_release_experiment #(
             rq_valid[1] <= 0; save_core_gap(timer + 1); state <= S_NEXT;
           end
         end
-        // Tenant 0 completes before tenant 1 and rs_ready is permanently high,
-        // so its valid pulse is intentionally gone by this point.  Tenant 1's
-        // completion proves both queued blocks drained.
+        // rs_ready is always high, so tenant 0's result has already left.
+        // Tenant 1's result means both queued blocks have drained.
         S_NEXT: if (rs_valid[1]) begin
           pass[mode] <= 1'b1;
           if (mode == 2) begin done <= 1; state <= S_DONE; end

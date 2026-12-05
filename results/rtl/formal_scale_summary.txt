@@ -1,0 +1,27 @@
+# SymbiYosys results for formal/scale/{arbiters,dlywc_arbiters,tenants}.sby
+SBY [p_hold_nt2_arb1] DONE (PASS, rc=0)
+SBY [p_hold_nt4_arb1] DONE (PASS, rc=0)
+SBY [p_var_nt2_arb1] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY [p_var_nt2_arb1] DONE (FAIL, rc=2)
+SBY [p_var_nt2_arb2] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY [p_var_nt2_arb2] DONE (FAIL, rc=2)
+SBY [p_var_nt2_arb3] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY [p_var_nt2_arb3] DONE (FAIL, rc=2)
+SBY [p_var_nt4_arb0] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 46
+SBY [p_var_nt4_arb0] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY [p_var_nt4_arb0] DONE (FAIL, rc=2)
+SBY [p_hold_nt4_arb0] DONE (PASS, rc=0)
+SBY [p_hold_nt2_arb2] DONE (PASS, rc=0)
+SBY [p_hold_nt2_arb3] DONE (PASS, rc=0)
+SBY [p_hold_nt4_arb2] DONE (PASS, rc=0)
+SBY [p_dlywc_nt2_arb1] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 46
+SBY [p_dlywc_nt2_arb1] DONE (FAIL, rc=2)
+SBY [p_dlywc_nt2_arb2] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_78_29 at ni_miter.sv:78.5-78.28 step 48
+SBY [p_dlywc_nt2_arb2] DONE (FAIL, rc=2)
+SBY [p_dlywc_nt2_arb3] DONE (PASS, rc=0)
+SBY [p_var_nt3_arb0] summary:   failed assertion ni_miter._witness_.check_assert_ni_miter_sv_79_31 at ni_miter.sv:79.5-79.27 step 46
+SBY [p_var_nt3_arb0] DONE (FAIL, rc=2)
+SBY [p_hold_nt3_arb0] DONE (PASS, rc=0)
+SBY [p_hold_nt3_arb2] DONE (PASS, rc=0)
+SBY [p_hold_nt4_arb3] DONE (PASS, rc=0)
+SBY [p_dlywc_nt4_arb3] DONE (PASS, rc=0)

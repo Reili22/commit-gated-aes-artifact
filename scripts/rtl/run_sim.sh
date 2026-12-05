@@ -2,13 +2,14 @@
 # Usage: [ARB=n] run_sim.sh <ARCH> <NT> <stim_dir> [extra xsim plusargs...]
 # Compiles rtl/*.v + sim/tb_mt_engine.sv with Vivado 2022.2 xsim and runs it.
 # xsim cannot handle spaces in paths, so everything runs in a space-free
-# work directory (XSIM_WORK, default C:/xsimwork) and event logs are copied
+# work directory (XSIM_WORK, default /tmp/xsimwork) and event logs are copied
 # back into <stim_dir>.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 ARCH=$1; NT=$2; STIM="$(cd "$3" && pwd)"; shift 3
-XBIN=/d/Xilinx/Vivado/2022.2/bin
-BASE=${XSIM_WORK:-/c/xsimwork}
+VIVADO_DIR=${VIVADO_DIR:?set VIVADO_DIR to the Vivado 2022.2 install directory}
+XBIN=$VIVADO_DIR/bin
+BASE=${XSIM_WORK:-/tmp/xsimwork}
 ARB=${ARB:-0}
 WORK="$BASE/arch${ARCH}_nt${NT}_arb${ARB}_$(basename "$STIM")"
 mkdir -p "$WORK/stim"

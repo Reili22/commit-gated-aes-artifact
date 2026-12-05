@@ -1,4 +1,4 @@
-"""Revision analysis of the co-tenant attack across tenant counts and arbiters.
+"""Co-tenant attack across tenant counts and arbiters.
 
 For each stimulus directory (build/stim/atk_*), and each controller, reports
   * MI     : plug-in mutual information between the victim's secret mode and
@@ -7,10 +7,10 @@ For each stimulus directory (build/stim/atk_*), and each controller, reports
              modes across epochs (200 permutations); MI <= MI95 means no
              detectable dependence,
   * accNB  : held-out accuracy of a per-epoch naive-Bayes classifier that uses
-             ALL attacker intervals of an epoch (trained on the first half of
+             all attacker intervals of an epoch (trained on the first half of
              the epochs, tested on the second half),
   * base   : majority-class share of the test half (chance baseline).
-Usage: python analyze_rev.py <stim_dir> [<stim_dir> ...]
+Usage: python analyze_scale.py <stim_dir> [<stim_dir> ...]
 """
 import math
 import os

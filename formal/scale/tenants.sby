@@ -1,14 +1,12 @@
-# Revision proofs, batch 2: delayed-output baseline under other arbiters,
-# three tenants (out-of-range LUTRAM rows read as unconstrained values).
+# Three tenants (round robin and work-conserving TDM) and four tenants under
+# strict TDM. With NT=3 the per-tenant key memory has unused rows; setundef
+# makes their contents unconstrained instead of undefined.
 [tasks]
-p_hold_nt4_arb3
-p_dlywc_nt4_arb3
-
-
-
 p_var_nt3_arb0
 p_hold_nt3_arb0
 p_hold_nt3_arb2
+p_hold_nt4_arb3
+p_dlywc_nt4_arb3
 
 [options]
 mode prove

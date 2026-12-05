@@ -1,11 +1,9 @@
-// Self-composition miter for horizon-retirement noninterference.
+// 2-safety miter for interface-timing noninterference.
 //
-// Two copies of aes_mt_engine receive identical public inputs (reset, every
-// tenant's kl_valid, rq_valid and rs_ready, in every cycle) but independent
-// secret inputs (every tenant's AES mode, key and counter). The property is
-// that all tenant-visible events -- kl_ready, key_ready, rq_ready and
-// rs_valid -- are equal in every cycle after reset, for every input history,
-// including arbitrary backpressure and two-tenant contention.
+// Two copies of aes_mt_engine share the public inputs (reset, kl_valid,
+// rq_valid, rs_ready of every tenant) and have independent secrets (mode, key,
+// counter of every tenant). After reset, kl_ready, key_ready, rq_ready and
+// rs_valid must be equal in every cycle.
 module ni_miter #(
   parameter ARCH = 3,
   parameter NT   = 2,
@@ -53,17 +51,16 @@ module ni_miter #(
   // Reachability witness: each tenant loads a key and retires a block.
   reg [NT-1:0] seen_rs = 0;
   always @(posedge clk) if (!rst) seen_rs <= seen_rs | (rsv_a & rs_ready);
-  // Every tenant can load a key and retire a block (separate witnesses),
-  // and in one trace the two copies run different key lengths concurrently.
+  // Each tenant can load a key and retire a block, and one trace runs
+  // different key lengths in the two copies.
   always @(*) if (!init) cover (seen_rs[0]);
   always @(*) if (!init) cover (seen_rs[NT-1]);
   always @(*) if (!init) cover (seen_rs[0] && mode_a[1:0] == 2'd0 && mode_b[1:0] == 2'd2);
 `endif
 
 `ifdef DATA_ISO
-  // Data isolation: the observer tenant's own secrets are the same in both
-  // copies; every other tenant's secrets are independent. Then the observer's
-  // result values (not only their timing) must be identical.
+  // Data isolation: the observer's own secrets are equal in both copies and
+  // all other secrets are independent. The observer's results must be equal.
   always @(*) begin
     assume (mode_a[OBS*2 +: 2]     == mode_b[OBS*2 +: 2]);
     assume (key_a[OBS*256 +: 256]  == key_b[OBS*256 +: 256]);

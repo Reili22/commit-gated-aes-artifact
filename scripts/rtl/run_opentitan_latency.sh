@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Measures OpenTitan aes_cipher_core latency per key length (unmasked and
 # masked) with Verilator in Docker. Clones the required OpenTitan sources at
-# the pinned commit into OT_DIR (default C:/ext/opentitan).
+# the pinned commit into OT_DIR (default /tmp/opentitan).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-OT=${OT_DIR:-/c/ext/opentitan}
+OT=${OT_DIR:-/tmp/opentitan}
 COMMIT=69d82086985aee7cb338ced7a2df7dc93dd59679
 if [ ! -d "$OT/.git" ]; then
   git clone -q --filter=blob:none --sparse https://github.com/lowRISC/opentitan.git "$OT"
@@ -13,7 +13,7 @@ if [ ! -d "$OT/.git" ]; then
     hw/ip/tlul/rtl hw/top_earlgrey/rtl
 fi
 git -C "$OT" checkout -q "$COMMIT"
-W=${XSIM_WORK:-/c/xsimwork}/ot
+W=${XSIM_WORK:-/tmp/xsimwork}/ot
 mkdir -p "$W"
 cp "$ROOT/sim/tb_ot_cipher.sv" "$ROOT/results/rtl/opentitan/verilator_files.f" "$W/"
 for m in 0 1; do

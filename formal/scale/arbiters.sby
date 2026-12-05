@@ -1,0 +1,43 @@
+# Interface-timing NI of VAR and HOLD under fixed-priority (ARB=1),
+# work-conserving TDM (ARB=2), and strict TDM (ARB=3) arbitration, and with
+# four tenants. ARB=0 is round robin.
+[tasks]
+p_var_nt2_arb1
+p_hold_nt2_arb1
+p_var_nt2_arb2
+p_hold_nt2_arb2
+p_var_nt2_arb3
+p_hold_nt2_arb3
+p_var_nt4_arb0
+p_hold_nt4_arb0
+p_hold_nt4_arb1
+p_hold_nt4_arb2
+
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal aes_sbox.v aes_round.v aes_mt_engine.v ni_miter.sv
+p_var_nt2_arb1: chparam -set ARCH 0 -set ARB 1 ni_miter
+p_hold_nt2_arb1: chparam -set ARCH 3 -set ARB 1 ni_miter
+p_var_nt2_arb2: chparam -set ARCH 0 -set ARB 2 ni_miter
+p_hold_nt2_arb2: chparam -set ARCH 3 -set ARB 2 ni_miter
+p_var_nt2_arb3: chparam -set ARCH 0 -set ARB 3 ni_miter
+p_hold_nt2_arb3: chparam -set ARCH 3 -set ARB 3 ni_miter
+p_var_nt4_arb0: chparam -set ARCH 0 -set NT 4 ni_miter
+p_hold_nt4_arb0: chparam -set ARCH 3 -set NT 4 ni_miter
+p_hold_nt4_arb1: chparam -set ARCH 3 -set NT 4 -set ARB 1 ni_miter
+p_hold_nt4_arb2: chparam -set ARCH 3 -set NT 4 -set ARB 2 ni_miter
+prep -top ni_miter
+memory_map
+flatten
+opt_clean
+
+[files]
+../../rtl/aes_sbox.v
+../../rtl/aes_round.v
+../../rtl/aes_mt_engine.v
+../ni/ni_miter.sv

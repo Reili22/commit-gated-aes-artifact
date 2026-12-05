@@ -3,10 +3,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 V=$1; SRC="$ROOT/third_party/secworks_aes"; [ "$V" = cg ] && SRC="$ROOT/third_party/secworks_aes_cg"
-WORK=${XSIM_WORK:-/c/xsimwork}/secworks_$V
+WORK=${XSIM_WORK:-/tmp/xsimwork}/secworks_$V
 mkdir -p "$WORK"; cp "$SRC"/*.v "$ROOT/sim/tb_secworks.sv" "$ROOT/build/stim/secworks/vec.txt" "$WORK/"
 cd "$WORK"
-W=$(cygpath -w /d/Xilinx/Vivado/2022.2/bin)
+VIVADO_DIR=${VIVADO_DIR:?set VIVADO_DIR to the Vivado 2022.2 install directory}
+W=$(cygpath -w "$VIVADO_DIR/bin")
 {
   echo "@echo off"
   echo "call $W\xvlog.bat --nolog -sv aes_sbox.v aes_inv_sbox.v aes_key_mem.v aes_encipher_block.v aes_decipher_block.v aes_core.v tb_secworks.sv > xvlog.out 2>&1 || exit /b 1"

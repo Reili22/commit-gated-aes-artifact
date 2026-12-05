@@ -5,8 +5,9 @@
 # splits paths at spaces, so the build runs in a space-free staging directory.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-GNU=${GNU:-/d/Xilinx/Vitis/2022.2/gnu/aarch64/nt/aarch64-none/bin}
-STAGE=${STAGE:-/c/vivwork/ps_sw}
+VITIS_DIR=${VITIS_DIR:?set VITIS_DIR to the Vitis 2022.2 install directory}
+GNU=${GNU:-$VITIS_DIR/gnu/aarch64/nt/aarch64-none/bin}
+STAGE=${STAGE:-/tmp/vivwork/ps_sw}
 BSP="$ROOT/build/kv260_ps_sw/kv260_ps_platform/export/kv260_ps_platform/sw/kv260_ps_platform/standalone_domain"
 mkdir -p "$STAGE/inc" "$STAGE/lib"
 cp -r "$BSP/bspinclude/include/." "$STAGE/inc/"
